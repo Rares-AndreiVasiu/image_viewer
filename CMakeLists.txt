@@ -16,3 +16,5 @@ target_compile_options(main PRIVATE ${SDL2_CFLAGS_OTHER})
 
 target_compile_options(main PRIVATE ${SDL2_CFLAGS})
 
+target_compile_options(main PRIVATE -Wall -Wextra)
+
