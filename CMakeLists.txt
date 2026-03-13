@@ -10,6 +10,9 @@ add_executable(main main.c)
 
 target_include_directories(main PRIVATE ${SDL2_INCLUDE_DIRS})
 
+target_include_directories(main  PUBLIC ${CMAKE_SOURCE_DIR}/include)
+
+
 target_link_libraries(main PRIVATE ${SDL2_LIBRARIES})
 
 target_compile_options(main PRIVATE ${SDL2_CFLAGS_OTHER})

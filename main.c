@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "defines.h"
+
 #include <SDL2/SDL.h>
 
 typedef struct
@@ -24,8 +26,8 @@ int main()
   window = SDL_CreateWindow("Main",
             SDL_WINDOWPOS_CENTERED,
             SDL_WINDOWPOS_CENTERED,
-            600,
-            400,
+            WIDTH,
+            HEIGHT,
             0);
 
   if (NULL == window)
@@ -53,10 +55,15 @@ int main()
   
   Uint32 color_sdl =  SDL_MapRGB(surface->format, color.red, color.green, color.blue);
 
-  int x = 90, y = 90;
+  for (int x = 0; x < WIDTH; ++x)
+  {
+    for(int y = 0; y < HEIGHT; ++y)  
+    {
+        const SDL_Rect pixel = (SDL_Rect){x, y, 1, 1};
 
-  const SDL_Rect pixel = (SDL_Rect){x, y, 10, 10};
-  SDL_FillRect(surface, &pixel, color_sdl);
+        SDL_FillRect(surface, &pixel, color_sdl);
+    }
+  }
 
   int result = SDL_UpdateWindowSurface(window);
   
