@@ -4,10 +4,19 @@
 
 #include <SDL2/SDL.h>
 
+typedef struct
+{
+  Uint8 red;
+
+  Uint8 green;
+
+  Uint8 blue;
+
+} color_RGB;
+
 int main()
 {
-  printf("Hello\n");
-  
+ 
   SDL_Init(SDL_INIT_EVERYTHING);
 
   SDL_Window *window = NULL;
@@ -36,16 +45,25 @@ int main()
     exit(0);
   }
 
-  SDL_FillRect(surface, NULL, 0x00FF0000);
+  color_RGB color;
+
+  color.red = 0x00;
+  color.green = 0xFF;
+  color.blue = 0x00;
+  
+  Uint32 color_sdl =  SDL_MapRGB(surface->format, color.red, color.green, color.blue);
+
+  SDL_FillRect(surface, NULL, color_sdl);
 
   int result = SDL_UpdateWindowSurface(window);
-
+  
   if (0 != result)
   {
     perror(SDL_GetError());
 
     exit(0);
   }
+
   SDL_Delay(3000);
 
   SDL_Quit();
