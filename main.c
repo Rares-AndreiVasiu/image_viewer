@@ -53,7 +53,10 @@ int main()
   
   Uint32 color_sdl =  SDL_MapRGB(surface->format, color.red, color.green, color.blue);
 
-  SDL_FillRect(surface, NULL, color_sdl);
+  int x = 90, y = 90;
+
+  const SDL_Rect pixel = (SDL_Rect){x, y, 10, 10};
+  SDL_FillRect(surface, &pixel, color_sdl);
 
   int result = SDL_UpdateWindowSurface(window);
   
